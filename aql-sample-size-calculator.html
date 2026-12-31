@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQL Sample Size Calculator — ANSI Z1.4 / ISO 2859-1 Code Letter, Ac and Re | SQE Tools</title>
+<meta name="description" content="Free AQL calculator. Enter the lot size, inspection level and AQL to get the ANSI/ASQ Z1.4 and ISO 2859-1 code letter, sample size, and accept and reject numbers for normal, tightened or reduced inspection.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/aql-sample-size-calculator.html">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AQL Sample Size Calculator — ANSI Z1.4 / ISO 2859-1 Code Letter, Ac and Re | SQE Tools">
+<meta property="og:description" content="Free AQL calculator. Enter the lot size, inspection level and AQL to get the code letter, sample size, and accept and reject numbers.">
+<meta property="og:url" content="https://sqe-tools.github.io/aql-sample-size-calculator.html">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AQL Sample Size Calculator — ANSI Z1.4 / ISO 2859-1 Code Letter, Ac and Re | SQE Tools">
+<meta name="twitter:description" content="Free AQL calculator. Enter the lot size, inspection level and AQL to get the code letter, sample size, and accept and reject numbers.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.field select{width:100%;min-width:0;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #aebdcc;border-radius:6px;background:#fff;color:var(--ink)}
+.field select:focus{border-color:var(--blue);outline:3px solid rgba(29,95,168,.18);outline-offset:0}
+.aql-note{margin-top:16px;padding:12px 14px;background:#f6f8fb;border-left:3px solid var(--navy);font-size:.92rem;line-height:1.5}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:650;cursor:pointer;color:var(--navy)}
+.faq details p{margin:10px 0 0}
+</style>
+<script src="assets/aql-calculator.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AQL?", "acceptedAnswer": {"@type": "Answer", "text": "AQL stands for acceptance quality limit. It is the quality level that is the worst tolerable process average when a continuing series of lots is submitted for acceptance sampling. It is not a promise that every accepted lot is that good, and it is not a target defect rate."}}, {"@type": "Question", "name": "Which inspection level should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Level II is used unless something calls for another level. Level III gives larger samples and more discrimination. Level I and the special levels S-1 to S-4 give smaller samples, which suits destructive or expensive tests, at the cost of less protection."}}, {"@type": "Question", "name": "Why does the code letter of the plan differ from the code letter of the lot?", "acceptedAnswer": {"@type": "Answer", "text": "Some cells in the sampling tables are arrows. An arrow means there is no plan at that code letter for that AQL, so you follow the arrow to the first plan in its direction and use that row's sample size. The calculator shows both code letters when this happens."}}, {"@type": "Question", "name": "What is the difference between normal, tightened and reduced inspection?", "acceptedAnswer": {"@type": "Answer", "text": "Normal inspection is the starting point. Tightened inspection uses stricter accept numbers and is used when recent lots from a supplier show the quality may be worse than the AQL. Reduced inspection uses smaller samples and is allowed after a run of good lots when the other conditions in the standard are met."}}, {"@type": "Question", "name": "What happens on reduced inspection when defectives are between Ac and Re?", "acceptedAnswer": {"@type": "Answer", "text": "On reduced inspection the reject number can be more than one above the accept number. If the defectives found are above Ac but below Re, the lot is accepted, but the next lot goes back to normal inspection."}}, {"@type": "Question", "name": "Does this calculator cover double or multiple sampling?", "acceptedAnswer": {"@type": "Answer", "text": "No. It covers single sampling plans for inspection by attributes. Double and multiple sampling plans use different tables."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="./">PPM Calculator</a><a href="aql-sample-size-calculator.html" aria-current="page">AQL Calculator</a><a href="8d-report-excel-template.html">8D Report Guide</a><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="scar-tracker-excel-template.html">SCAR Tracker</a><a href="articles/">Articles</a><a href="templates.html">Templates</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="hero">
+<div class="wrap">
+<p class="eyebrow">Free tool for incoming inspection</p>
+<h1>AQL Sample Size Calculator</h1>
+<p class="lead">Enter the lot size, inspection level and AQL. Get the code letter, the sample size, and the accept and reject numbers for single sampling by attributes under ANSI/ASQ Z1.4 and ISO 2859-1.</p>
+</div>
+</div>
+<section>
+<div class="wrap">
+<div class="calculator" id="calculator">
+<div class="calc-inputs">
+<form id="aql-form" novalidate>
+<div class="calc-top"><h2>Lot details</h2><button class="text-button" type="reset">Reset example</button></div>
+<div class="grid2">
+<div class="field"><label for="aql-lot">Lot size</label><input id="aql-lot" name="aql-lot" type="text" inputmode="numeric" autocomplete="off" value="5000" aria-describedby="aql-lot-hint"><p class="hint" id="aql-lot-hint">Number of units in the lot being inspected. 2 or more.</p></div>
+<div class="field"><label for="aql-level">Inspection level</label><select id="aql-level" name="aql-level" aria-describedby="aql-level-hint"><option>S-1</option><option>S-2</option><option>S-3</option><option>S-4</option><option>I</option><option selected>II</option><option>III</option></select><p class="hint" id="aql-level-hint">Level II is the usual choice. Use III for more discrimination, I or S-1 to S-4 for smaller samples.</p></div>
+<div class="field"><label for="aql-sev">Inspection severity</label><select id="aql-sev" name="aql-sev" aria-describedby="aql-sev-hint"><option selected>Normal</option><option>Tightened</option><option>Reduced</option></select><p class="hint" id="aql-sev-hint">Start on normal unless the switching rules say otherwise.</p></div>
+<div class="field"><label for="aql-aql">AQL</label><select id="aql-aql" name="aql-aql" aria-describedby="aql-aql-hint"><option>0.065</option><option>0.10</option><option>0.15</option><option>0.25</option><option>0.40</option><option>0.65</option><option>1.0</option><option>1.5</option><option selected>2.5</option><option>4.0</option><option>6.5</option></select><p class="hint" id="aql-aql-hint">The AQL agreed for this characteristic or defect class.</p></div>
+</div>
+<p class="error" id="aql-error" role="alert"></p>
+<p class="hint" style="margin-top:18px">The starting values are an example. Results update as you change them, and nothing you enter leaves your browser.</p>
+<noscript><p class="error">Enable JavaScript to use the calculator. The steps are explained below.</p></noscript>
+</form>
+</div>
+<div class="calc-results">
+<div aria-live="polite">
+<div class="calc-top"><h2>Sampling plan</h2><span class="meta">Single sampling</span></div>
+<div class="result-grid">
+<div class="metric"><span class="label">Code letter from lot size</span><output id="out-letter">L</output></div>
+<div class="metric"><span class="label">Code letter of plan used</span><output id="out-plan">L</output></div>
+<div class="metric primary"><span class="label">Sample size</span><output id="out-sample">200</output></div>
+<div class="metric"><span class="label">Accept (Ac) / Reject (Re)</span><output><span id="out-ac">10</span> / <span id="out-re">11</span></output></div>
+</div>
+<p class="aql-note" id="out-note">Accept the lot if the sample has 10 or fewer defectives. Reject it if it has 11 or more.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How to read the result</h2>
+<ol>
+<li>Find the lot size row in the code letter table and read across to your inspection level. That gives the code letter.</li>
+<li>Find the code letter row in the sampling table for normal, tightened or reduced inspection, and read across to your AQL column.</li>
+<li>If the cell is an arrow, follow it to the first plan in that direction and use that row's sample size, Ac and Re.</li>
+<li>Draw the sample at random from the whole lot. Accept the lot if the defectives found are at or below Ac, and reject it if they reach Re.</li>
+<li>If the sample size is equal to or larger than the lot, inspect every unit.</li>
+</ol>
+<p>For example, a lot of 5,000 at level II, normal inspection and AQL 2.5 gives code letter L, a sample of 200, Ac 10 and Re 11. A lot of 50 at the same settings gives code letter D, but D has an arrow at AQL 1.0, so the plan moves down to E: sample 13, Ac 0, Re 1.</p>
+
+<h3>Worked examples</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Worked AQL examples"><table><thead><tr><th scope="col">Lot size</th><th scope="col">Level</th><th scope="col">Severity</th><th scope="col">AQL</th><th scope="col">Code letter</th><th scope="col">Sample size</th><th scope="col">Ac</th><th scope="col">Re</th></tr></thead><tbody>
+<tr><td>5,000</td><td>II</td><td>Normal</td><td>2.5</td><td>L</td><td>200</td><td>10</td><td>11</td></tr>
+<tr><td>1,000</td><td>II</td><td>Normal</td><td>2.5</td><td>J</td><td>80</td><td>5</td><td>6</td></tr>
+<tr><td>3,000</td><td>II</td><td>Normal</td><td>4.0</td><td>K</td><td>125</td><td>10</td><td>11</td></tr>
+<tr><td>50</td><td>II</td><td>Normal</td><td>1.0</td><td>D (arrow to E)</td><td>13</td><td>0</td><td>1</td></tr>
+<tr><td>5,000</td><td>II</td><td>Tightened</td><td>2.5</td><td>L</td><td>200</td><td>8</td><td>9</td></tr>
+<tr><td>5,000</td><td>II</td><td>Reduced</td><td>2.5</td><td>L</td><td>80</td><td>5</td><td>8</td></tr>
+<tr><td>600,000</td><td>III</td><td>Normal</td><td>0.065</td><td>R</td><td>2,000</td><td>3</td><td>4</td></tr>
+</tbody></table></div>
+<p>For a plain-language walkthrough of AQL, inspection levels and the switching rules, read <a href="articles/aql-sampling-explained.html">AQL Sampling Explained</a>. To track supplier PPM from the lots you inspect, use the <a href="./">supplier PPM calculator</a>.</p>
+
+<h2 id="faq">AQL calculator FAQ</h2>
+<div class="faq">
+<details><summary>What is an AQL?</summary><p>AQL stands for acceptance quality limit. It is the quality level that is the worst tolerable process average when a continuing series of lots is submitted for acceptance sampling. It is not a promise that every accepted lot is that good, and it is not a target defect rate.</p></details>
+<details><summary>Which inspection level should I use?</summary><p>Level II is used unless something calls for another level. Level III gives larger samples and more discrimination. Level I and the special levels S-1 to S-4 give smaller samples, which suits destructive or expensive tests, at the cost of less protection.</p></details>
+<details><summary>Why does the code letter of the plan differ from the code letter of the lot?</summary><p>Some cells in the sampling tables are arrows. An arrow means there is no plan at that code letter for that AQL, so you follow the arrow to the first plan in its direction and use that row's sample size. The calculator shows both code letters when this happens.</p></details>
+<details><summary>What is the difference between normal, tightened and reduced inspection?</summary><p>Normal inspection is the starting point. Tightened inspection uses stricter accept numbers and is used when recent lots from a supplier show the quality may be worse than the AQL. Reduced inspection uses smaller samples and is allowed after a run of good lots when the other conditions in the standard are met.</p></details>
+<details><summary>What happens on reduced inspection when defectives are between Ac and Re?</summary><p>On reduced inspection the reject number can be more than one above the accept number. If the defectives found are above Ac but below Re, the lot is accepted, but the next lot goes back to normal inspection.</p></details>
+<details><summary>Does this calculator cover double or multiple sampling?</summary><p>No. It covers single sampling plans for inspection by attributes. Double and multiple sampling plans use different tables.</p></details>
+</div>
+
+<div class="download">
+<h2>Keep a record of every incoming lot</h2>
+<p>The Incoming Inspection + AQL Sampling Kit does this lookup for every row of a receiving log, decides Accept or Reject from the defectives found, tracks normal, tightened and reduced inspection for each supplier and part, and shows acceptance rate and PPM by supplier. Excel workbook with no macros, plus a quick-start guide.</p>
+<!-- TODO-GUMROAD-aql: replace the href below with the Gumroad URL once the kit is listed -->
+<div class="actions"><a class="button" href="https://sqe-tools.github.io/templates.html">See the Incoming Inspection + AQL Sampling Kit</a></div>
+</div>
+<p class="fineprint">SQE Tools is not affiliated with, endorsed by or connected to ASQ, ANSI or ISO. The calculator uses numerical values from the single sampling tables of ANSI/ASQ Z1.4 and ISO 2859-1 and does not reproduce the text of either standard. If a customer contract or your procedure names a standard, check the plan against your licensed copy.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="./">PPM Calculator</a></li><li><a href="aql-sample-size-calculator.html">AQL Calculator</a></li><li><a href="8d-report-excel-template.html">8D Report Guide</a></li><li><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="templates.html">Templates and prices</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Not affiliated with AIAG, ISO, ASQ or ANSI.</span></div>
+</div>
+</footer>
+</body>
+</html>
