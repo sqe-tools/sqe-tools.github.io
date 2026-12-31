@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier PPM and Sigma Level: Worked Examples and Excel Formulas | SQE Tools</title>
+<meta name="description" content="Worked examples show how to combine supplier deliveries into PPM, compare DPMO and sigma level, and interpret a sample with zero defects.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/articles/supplier-ppm-and-sigma-level.html">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Supplier PPM and Sigma Level: Worked Examples and Excel Formulas | SQE Tools">
+<meta property="og:description" content="Worked examples show how to combine supplier deliveries into PPM, compare DPMO and sigma level, and interpret a sample with zero defects.">
+<meta property="og:url" content="https://sqe-tools.github.io/articles/supplier-ppm-and-sigma-level.html">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:author" content="SQE Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supplier PPM and Sigma Level: Worked Examples and Excel Formulas | SQE Tools">
+<meta name="twitter:description" content="Worked examples show how to combine supplier deliveries into PPM, compare DPMO and sigma level, and interpret a sample with zero defects.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Supplier PPM and Sigma Level: How to Calculate and Read the Numbers", "description": "Worked examples show how to combine supplier deliveries into PPM, compare DPMO and sigma level, and interpret a sample with zero defects.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sqe-tools.github.io/articles/supplier-ppm-and-sigma-level.html"}, "url": "https://sqe-tools.github.io/articles/supplier-ppm-and-sigma-level.html", "image": ["https://sqe-tools.github.io/assets/social-cover.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "wordCount": 1101, "author": {"@type": "Organization", "name": "SQE Tools", "url": "https://sqe-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "SQE Tools", "url": "https://sqe-tools.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SQE Tools", "item": "https://sqe-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://sqe-tools.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "Supplier PPM and Sigma Level: How to Calculate and Read the Numbers", "item": "https://sqe-tools.github.io/articles/supplier-ppm-and-sigma-level.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="../">PPM Calculator</a><a href="../8d-report-excel-template.html">8D Report Guide</a><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="../scar-tracker-excel-template.html">SCAR Tracker</a><a href="../articles/" aria-current="true">Articles</a><a href="../#toolkit">Excel Toolkit</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="article-head"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">SQE Tools</a></li><li><a href="./">Articles</a></li><li aria-current="page">Supplier PPM and Sigma Level: How to Calculate and Read the Numbers</li></ol></nav>
+<h1>Supplier PPM and Sigma Level: How to Calculate and Read the Numbers</h1>
+<p class="lead">Worked examples for supplier PPM, DPMO, and sigma level, with Excel formulas and the reporting mistakes that distort monthly scores.</p>
+<p class="meta">SQE Tools · <time datetime="2026-12-31">December 31, 2026</time> · 5 min read</p>
+</div></div>
+<div class="wrap article-layout">
+<aside class="toc"><strong>On this page</strong><nav aria-label="Table of contents"><ul><li><a href="#calculate-ppm">Calculate PPM</a></li><li><a href="#combine-deliveries-using-totals">Combine deliveries using totals</a></li><li><a href="#decide-on-the-denominator">Decide on the denominator</a></li><li><a href="#ppm-versus-dpmo">PPM versus DPMO</a></li><li><a href="#convert-to-a-sigma-level">Convert to a sigma level</a></li><li><a href="#what-zero-defects-means">What zero defects means</a></li><li><a href="#use-ppm-with-severity-and-cost">Use PPM with severity and cost</a></li><li><a href="#a-monthly-review-routine">A monthly review routine</a></li><li><a href="#checklist-for-a-supplier-ppm-report">Checklist for a supplier PPM report</a></li></ul></nav></aside>
+<article class="prose">
+<p class="related-note">To try these calculations with your own receiving data, open the <a href="../">free supplier PPM calculator</a>.</p>
+<p>A supplier sends you a monthly scorecard showing zero PPM. In the same month, your assembly line rejected 18 of that supplier&#x27;s parts. Both numbers can come from real records if the supplier counted only its own outgoing inspection. Before comparing supplier PPM from one month to the next, agree on what gets counted.</p>
+<h2 id="calculate-ppm">Calculate PPM</h2>
+<p>PPM means parts per million. For incoming supplier quality, divide the number of defective units by the number of units received or inspected, then multiply by 1,000,000.</p>
+<p><strong>PPM = defective units ÷ units × 1,000,000</strong></p>
+<p>Suppose you receive 12,000 stamped washers and find 6 with cracks.</p>
+<ul><li>PPM = 6 ÷ 12,000 × 1,000,000 = <strong>500</strong></li><li>Defect rate = 6 ÷ 12,000 × 100 = <strong>0.05%</strong></li><li>Yield = (12,000 − 6) ÷ 12,000 × 100 = <strong>99.95%</strong></li></ul>
+<p>Count each defective unit once when calculating this rate. A washer with two cracks and a dimensional problem is still one defective washer. Write down whether the count includes rejects found on the assembly line, returned stock, or only incoming inspection.</p>
+<p>Put defective units in B2 and units received in C2:</p>
+<pre><code>=IF(C2&gt;0,B2/C2*1000000,&quot;&quot;)</code></pre>
+<h2 id="combine-deliveries-using-totals">Combine deliveries using totals</h2>
+<p>Consider three deliveries from the same supplier.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Delivery / Units received / Defective units / PPM"><table><thead><tr><th scope="col">Delivery</th><th scope="col" style="text-align:right">Units received</th><th scope="col" style="text-align:right">Defective units</th><th scope="col" style="text-align:right">PPM</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">20,000</td><td style="text-align:right">4</td><td style="text-align:right">200</td></tr><tr><td>2</td><td style="text-align:right">10,000</td><td style="text-align:right">3</td><td style="text-align:right">300</td></tr><tr><td>3</td><td style="text-align:right">500</td><td style="text-align:right">3</td><td style="text-align:right">6,000</td></tr><tr><td>Total</td><td style="text-align:right">30,500</td><td style="text-align:right">10</td><td style="text-align:right">328</td></tr></tbody></table></div>
+<p>The average of the three PPM values is about 2,167. That gives the 500-piece delivery the same weight as the 20,000-piece delivery. The correct combined figure is:</p>
+<p>10 ÷ 30,500 × 1,000,000 = <strong>328 PPM</strong>, rounded.</p>
+<p>In Excel, use <code>=SUM(B2:B4)/SUM(C2:C4)*1000000</code>. You should still look into the third delivery. A small lot with three defects may point to a specific problem, even if it barely changes the monthly total.</p>
+<h2 id="decide-on-the-denominator">Decide on the denominator</h2>
+<p>Some customers calculate PPM using every unit received, even when incoming inspection checks only a sample. Others divide by the number of units actually inspected. Neither choice is useful if it changes without notice.</p>
+<p>Suppose you receive 5,000 connectors, inspect 200, and find 3 bad ones. Dividing by 200 gives 15,000 PPM for the inspected sample. Dividing by 5,000 gives 600 observed defective units per million received. Those are different measures. Label the denominator on the scorecard.</p>
+<p>If the remaining 4,800 connectors are then sorted and more defects turn up, update the record and note the revision. Otherwise, don&#x27;t present an estimate as a confirmed count.</p>
+<h2 id="ppm-versus-dpmo">PPM versus DPMO</h2>
+<p>DPMO means defects per million opportunities. It counts individual defects and divides by the number of chances for a defect to occur.</p>
+<p><strong>DPMO = defects ÷ (units × opportunities per unit) × 1,000,000</strong></p>
+<p>Take a bracket with four welds. You inspect 1,000 brackets and find 8 defective welds, spread across 6 defective brackets.</p>
+<ul><li>Defective-unit PPM = 6 ÷ 1,000 × 1,000,000 = <strong>6,000</strong></li><li>DPMO = 8 ÷ (1,000 × 4) × 1,000,000 = <strong>2,000</strong></li></ul>
+<p>The DPMO is lower because the denominator is four times larger. Define opportunities before the calculation and keep the definition stable. Adding more opportunities will make the same product look better without changing anything on the floor.</p>
+<p>For an ordinary supplier PPM report, use one opportunity per unit and count defective units.</p>
+<h2 id="convert-to-a-sigma-level">Convert to a sigma level</h2>
+<p>A common Six Sigma convention converts DPMO into an approximate sigma level and adds 1.5. On that scale:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Approximate sigma level / DPMO"><table><thead><tr><th scope="col">Approximate sigma level</th><th scope="col" style="text-align:right">DPMO</th></tr></thead><tbody><tr><td>3.0</td><td style="text-align:right">66,807</td></tr><tr><td>4.0</td><td style="text-align:right">6,210</td></tr><tr><td>5.0</td><td style="text-align:right">233</td></tr><tr><td>6.0</td><td style="text-align:right">3.4</td></tr></tbody></table></div>
+<p>For 500 PPM with one opportunity per unit, the approximate sigma level is 4.79. In Excel:</p>
+<pre><code>=IF(OR(B2&lt;=0,B2&gt;=C2),&quot;&quot;,NORM.S.INV(1-B2/C2)+1.5)</code></pre>
+<p>The 1.5 shift is a reporting convention. Some organizations report sigma without it, so say which convention you use. This converted figure also isn&#x27;t a Cpk or Ppk. Capability indices use measurement data and specification limits; a count of rejected parts doesn&#x27;t tell you how centered or stable a process is.</p>
+<h2 id="what-zero-defects-means">What zero defects means</h2>
+<p>If no defects were found, the observed PPM is zero. The sigma formula above is left blank because the calculation is undefined at zero.</p>
+<p>Zero found doesn&#x27;t prove zero exist. If you inspect 300 pieces and find no defects, the rule of three gives a rough upper estimate at approximately 95% confidence:</p>
+<p>3 ÷ 300 = 0.01, or <strong>10,000 PPM</strong>.</p>
+<p>This assumes independent observations and a representative sample. It&#x27;s a useful reminder when a supplier uses a clean sample of a few dozen parts to claim that its process is nearly defect-free.</p>
+<h2 id="use-ppm-with-severity-and-cost">Use PPM with severity and cost</h2>
+<p>Don&#x27;t issue corrective actions from PPM alone. One missing lock washer on a safety-related assembly can justify an immediate stop and a formal 8D, even if the monthly PPM is below target. Meanwhile, 500 PPM of scuffed outer cartons may need a packaging correction but not the same response.</p>
+<p>Group defects by failure mode. If a supplier&#x27;s monthly total is 40 defective units, and 28 of those are the same burr on one part, a Pareto chart will show where to start. The total alone won&#x27;t.</p>
+<p>Add cost when deciding priority. If 10 defective units cost $35 each to replace and a third-party sort cost $800, the estimated cost of poor quality is:</p>
+<p>10 × $35 + $800 = <strong>$1,150</strong>.</p>
+<p>Keep rework, sorting, premium freight, and downtime in separate entries so you don&#x27;t charge the same loss twice. If you recover part of the cost from the supplier, record the recovery separately from the original loss.</p>
+<h2 id="a-monthly-review-routine">A monthly review routine</h2>
+<ol><li>Freeze a dated copy of the data before publishing the scorecard.</li><li>Check that late line rejects and corrected counts were assigned to the agreed month.</li><li>Calculate each supplier&#x27;s PPM from total defective units and total units.</li><li>Compare the result with several previous months, and look at volume changes.</li><li>Break out the largest defect categories by part and supplier site.</li><li>Review repeat defects against existing SCARs and 8D reports.</li><li>Record who will follow up, and by when.</li></ol>
+<p>If a supplier&#x27;s PPM improves right after you stopped recording line rejects, the process didn&#x27;t necessarily improve. Keeping the counting rules on the first sheet of the workbook makes that kind of change easier to spot.</p>
+<h2 id="checklist-for-a-supplier-ppm-report">Checklist for a supplier PPM report</h2>
+<ul><li>Defective units and individual defects are counted consistently.</li><li>The denominator is stated: units received or units inspected.</li><li>Combined PPM uses summed counts, not an average of rates.</li><li>Sigma conversion states whether the 1.5 shift is included.</li><li>Zero-defect results include the quantity inspected.</li><li>Severity, repeat history, and cost are reviewed alongside PPM.</li></ul>
+<p>You can run these calculations with the <a href="https://sqe-tools.github.io/">free supplier PPM calculator at SQE Tools</a>. When a defect repeats and needs a corrective action, the <a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">SQE Tools Excel toolkit</a> has workbooks for tracking SCARs and writing the 8D report.</p>
+
+<div class="download">
+<h2>Related tool and guide</h2>
+<p><a href="../">Open the free supplier PPM calculator</a>.</p>
+</div>
+<aside class="cta" id="toolkit-cta">
+<h2>Need ready-made supplier quality workbooks?</h2>
+<p>The full toolkit includes an 8D report, SCAR tracker, PPAP Level 3 checklist, and supplier audit scorecard. Four Excel workbooks, no macros, plus a 3-page Quick-Start PDF.</p>
+<div class="actions"><a class="button" href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Get the Excel toolkit — $39</a></div>
+</aside>
+<h2 id="related">More articles</h2>
+<ul><li><a href="how-to-write-an-8d-report-in-excel.html">How to Write an 8D Report in Excel That a Customer Will Actually Accept</a></li><li><a href="ppap-level-3-checklist-review.html">PPAP Level 3 Checklist: How to Review All 18 Elements Before Sending</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="../">PPM Calculator</a></li><li><a href="../8d-report-excel-template.html">8D Report Guide</a></li><li><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="../scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="../downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="../downloads/8d-review-checklist.csv" download>Free 8D review checklist (CSV)</a></li>
+<li><a href="../downloads/8d-review-checklist.md" download>Free 8D review checklist (Markdown)</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Free checklist licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not affiliated with AIAG, ISO, or IATF.</span></div>
+</div>
+</footer>
+</body>
+</html>

@@ -33,7 +33,7 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
-<nav class="nav" aria-label="Main navigation"><a href="./" aria-current="page">PPM Calculator</a><a href="8d-report-excel-template.html">8D Report Guide</a><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="scar-tracker-excel-template.html">SCAR Tracker</a><a href="./#toolkit">Excel Toolkit</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="./" aria-current="page">PPM Calculator</a><a href="8d-report-excel-template.html">8D Report Guide</a><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="scar-tracker-excel-template.html">SCAR Tracker</a><a href="articles/">Articles</a><a href="./#toolkit">Excel Toolkit</a></nav>
 </div>
 </header>
 <main id="main">
@@ -168,6 +168,7 @@ Sigma = NORMSINV(1 − DPMO ÷ 1,000,000) + 1.5</pre>
 <div class="table-wrap" tabindex="0" role="region" aria-label="One-sided sigma reference"><table><caption>One-sided sigma reference</caption><thead><tr><th scope="col">Approximate sigma level (1.5σ shift)</th><th scope="col">DPMO</th></tr></thead><tbody><tr><td>3.0</td><td>66,807</td></tr><tr><td>4.0</td><td>6,210</td></tr><tr><td>4.5</td><td>1,350</td></tr><tr><td>5.0</td><td>233</td></tr><tr><td>5.5</td><td>32</td></tr><tr><td>6.0</td><td>3.4</td></tr></tbody></table></div>
 <h3>Calculate supplier PPM in Excel</h3>
 <p>If defective units are in B2 and units received in C2, use <code>=IF(C2&gt;0,B2/C2*1000000,"")</code>. For sigma level with one opportunity per defective unit, use <code>=IF(OR(B2&lt;=0,B2&gt;=C2),"",NORM.S.INV(1-B2/C2)+1.5)</code>. To combine several deliveries, divide the sum of all defects by the sum of all units. Do not average the PPM values of individual deliveries.</p>
+<p>For worked examples on combining deliveries, choosing a denominator, and interpreting zero defects, read <a href="articles/supplier-ppm-and-sigma-level.html">Supplier PPM and Sigma Level: How to Calculate and Read the Numbers</a>.</p>
 </div>
 </section>
 

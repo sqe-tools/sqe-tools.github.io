@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Write an 8D Report in Excel: A Worked Burr Example | SQE Tools</title>
+<meta name="description" content="Follow a worked 8D report in Excel for a stamped bracket with burrs, from containment counts and root cause trials to customer closure.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/articles/how-to-write-an-8d-report-in-excel.html">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Write an 8D Report in Excel: A Worked Burr Example | SQE Tools">
+<meta property="og:description" content="Follow a worked 8D report in Excel for a stamped bracket with burrs, from containment counts and root cause trials to customer closure.">
+<meta property="og:url" content="https://sqe-tools.github.io/articles/how-to-write-an-8d-report-in-excel.html">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:author" content="SQE Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Write an 8D Report in Excel: A Worked Burr Example | SQE Tools">
+<meta name="twitter:description" content="Follow a worked 8D report in Excel for a stamped bracket with burrs, from containment counts and root cause trials to customer closure.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to Write an 8D Report in Excel That a Customer Will Actually Accept", "description": "Follow a worked 8D report in Excel for a stamped bracket with burrs, from containment counts and root cause trials to customer closure.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sqe-tools.github.io/articles/how-to-write-an-8d-report-in-excel.html"}, "url": "https://sqe-tools.github.io/articles/how-to-write-an-8d-report-in-excel.html", "image": ["https://sqe-tools.github.io/assets/social-cover.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "en", "wordCount": 1139, "author": {"@type": "Organization", "name": "SQE Tools", "url": "https://sqe-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "SQE Tools", "url": "https://sqe-tools.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SQE Tools", "item": "https://sqe-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://sqe-tools.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "How to Write an 8D Report in Excel That a Customer Will Actually Accept", "item": "https://sqe-tools.github.io/articles/how-to-write-an-8d-report-in-excel.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="../">PPM Calculator</a><a href="../8d-report-excel-template.html">8D Report Guide</a><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="../scar-tracker-excel-template.html">SCAR Tracker</a><a href="../articles/" aria-current="true">Articles</a><a href="../#toolkit">Excel Toolkit</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="article-head"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">SQE Tools</a></li><li><a href="./">Articles</a></li><li aria-current="page">How to Write an 8D Report in Excel That a Customer Will Actually Accept</li></ol></nav>
+<h1>How to Write an 8D Report in Excel That a Customer Will Actually Accept</h1>
+<p class="lead">A D0-to-D8 walkthrough using a stamped bracket with excessive burrs, and the evidence a customer will ask for before closing it.</p>
+<p class="meta">SQE Tools · <time datetime="2026-12-31">December 31, 2026</time> · 5 min read</p>
+</div></div>
+<div class="wrap article-layout">
+<aside class="toc"><strong>On this page</strong><nav aria-label="Table of contents"><ul><li><a href="#d0-protect-the-customer-first">D0: Protect the customer first</a></li><li><a href="#d1-put-the-right-people-on-the-team">D1: Put the right people on the team</a></li><li><a href="#d2-describe-the-defect-in-measurable-terms">D2: Describe the defect in measurable terms</a></li><li><a href="#d3-contain-every-location-and-verify-the-sort">D3: Contain every location and verify the sort</a></li><li><a href="#d4-find-why-it-happened-and-why-it-escaped">D4: Find why it happened and why it escaped</a></li><li><a href="#d5-choose-and-test-the-permanent-fix">D5: Choose and test the permanent fix</a></li><li><a href="#d6-implement-then-collect-data">D6: Implement, then collect data</a></li><li><a href="#d7-update-the-documents-and-check-similar-dies">D7: Update the documents and check similar dies</a></li><li><a href="#d8-close-with-the-customer-and-recognize-the-team">D8: Close with the customer and recognize the team</a></li><li><a href="#tracking-actions-in-excel">Tracking actions in Excel</a></li><li><a href="#checklist-before-sending-the-final-8d">Checklist before sending the final 8D</a></li></ul></nav></aside>
+<article class="prose">
+<p class="related-note">If you are reviewing someone else's report rather than writing your own, use the <a href="../8d-report-excel-template.html">8D report guide and free review checklist</a>.</p>
+<p>Customers tend to send back 8D reports for the same reasons. The containment count doesn&#x27;t match the quantity shipped. The root cause is &quot;operator error.&quot; The report says the corrective action is complete, but nothing shows that the next lots were good.</p>
+<p>This example is illustrative. Suppose a customer&#x27;s assembly operators find burrs on a stamped steel bracket, part BR-210, revision C. Drawing note 4 limits burr height to 0.10 mm. The customer found 12 bad brackets in a delivery of 2,000, and two of them would not sit flat in the assembly fixture.</p>
+<p>Keep one Excel workbook per issue: a customer summary, an action log with owners and due dates, and a root cause sheet. Put photo and document references in an evidence column instead of pasting in dozens of pictures.</p>
+<h2 id="d0-protect-the-customer-first">D0: Protect the customer first</h2>
+<p>Put shipments of BR-210 on hold and call the receiving plant. In this example, the supplier stopped shipping at 10:15 on March 3 and notified the customer at 10:40. Record the times and contacts.</p>
+<p>Check whether the same failure has happened before. Link any repeat complaint to the earlier report.</p>
+<h2 id="d1-put-the-right-people-on-the-team">D1: Put the right people on the team</h2>
+<p>The team leader here is the supplier&#x27;s quality engineer. Add the tooling engineer, the press supervisor from the shift that ran the lot, and someone from shipping who can trace the containers. If the brackets went to an outside plater, include the person who manages that processor.</p>
+<h2 id="d2-describe-the-defect-in-measurable-terms">D2: Describe the defect in measurable terms</h2>
+<p>&quot;Burrs on brackets&quot; tells the reader very little. Write:</p>
+<blockquote><p>On March 3, the customer found 12 of 2,000 BR-210 revision C brackets from lot 0301-B with burrs of 0.18 to 0.32 mm around the two pierced holes. Drawing note 4 allows 0.10 mm maximum. All 12 came from press 3, second shift.</p></blockquote>
+<p>Then add an is / is not comparison. The brackets from press 3 on the first shift were within the limit. Brackets cut from the same coil on the backup die were also within the limit. That narrows down which stock to hold.</p>
+<h2 id="d3-contain-every-location-and-verify-the-sort">D3: Contain every location and verify the sort</h2>
+<p>Make one row for each location: work in process, finished goods, outside processor, in transit, customer warehouse, and customer assembly line. Record the quantity checked, quantity rejected, method, and person responsible.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Location / Checked / Rejected"><table><thead><tr><th scope="col">Location</th><th scope="col" style="text-align:right">Checked</th><th scope="col" style="text-align:right">Rejected</th></tr></thead><tbody><tr><td>Supplier work in process and finished goods</td><td style="text-align:right">1,400</td><td style="text-align:right">31</td></tr><tr><td>In transit</td><td style="text-align:right">600</td><td style="text-align:right">9</td></tr><tr><td>Customer warehouse and line</td><td style="text-align:right">1,750</td><td style="text-align:right">14</td></tr></tbody></table></div>
+<p>These counts exclude the 12 pieces in the original complaint.</p>
+<p>Ask for signed sort sheets and reconcile the quantities against shipping and inventory records. If the original visual inspection missed the burrs, another visual inspection is unlikely to catch them. In this case, sorters measure the burr at both holes with a depth indicator and use known bad samples to check their method.</p>
+<p>Put a green label and lot number on sorted containers, and record the first certified shipment as the containment breakpoint.</p>
+<h2 id="d4-find-why-it-happened-and-why-it-escaped">D4: Find why it happened and why it escaped</h2>
+<p>The supplier&#x27;s first draft says: &quot;Operator failed to inspect brackets. Operator retrained.&quot; That explains neither cause.</p>
+<p>Write two separate chains.</p>
+<p><strong>Occurrence:</strong> The piercing punches were worn, and the cutting clearance had increased. Why were worn punches still in the die? The die maintenance plan didn&#x27;t set a stroke limit for those punches; sharpening happened when the operator reported a problem. Maintenance records showed 86,000 strokes on the punches. A trial with new punches produced burrs below 0.05 mm, while reinstalling the worn punches in a short controlled trial brought the burr back.</p>
+<p><strong>Escape:</strong> Where should the defect have been caught? The control plan called for a burr check on the first piece of each run only. Final packing was a count and label check. The lot started within tolerance and went out of limits later in the run.</p>
+<p>Ask one more question: do other dies have the same maintenance gap?</p>
+<p>You don&#x27;t need exactly five whys; stop when you reach a process condition you can change and have evidence for.</p>
+<h2 id="d5-choose-and-test-the-permanent-fix">D5: Choose and test the permanent fix</h2>
+<p>Propose a punch change at 50,000 strokes using the press counter, plus an in-process burr measurement every 2,000 strokes and at the end of each run. Map each action to a root cause.</p>
+<p>Try the new measurement on a small run to confirm the gauge works and the reaction plan is clear. If the tooling change requires customer approval, notify the customer before shipping.</p>
+<h2 id="d6-implement-then-collect-data">D6: Implement, then collect data</h2>
+<p>Record the actual date and the first lot produced with the new controls. Keep this separate from the D3 containment breakpoint.</p>
+<p>Agree on the acceptance test before collecting data. For this bracket, the team could inspect three consecutive production lots, at least one on each shift, with no burr above 0.10 mm. Record the lot numbers, quantities, and maximum measured burr. If the customer originally required certified shipments, get their agreement before removing containment.</p>
+<p>A completed work order shows that the action was installed. It doesn&#x27;t show that the defect stopped.</p>
+<h2 id="d7-update-the-documents-and-check-similar-dies">D7: Update the documents and check similar dies</h2>
+<p>List document numbers and new revisions, for example: PFMEA-210 revision 6, control plan CP-210 revision 4, and die maintenance sheet PM-88 revision 3. Add the punch stroke limit to maintenance, not just the inspection instruction.</p>
+<p>Check the other stamped parts that use similar piercing stations. Record which dies were changed and which were excluded, with a reason.</p>
+<h2 id="d8-close-with-the-customer-and-recognize-the-team">D8: Close with the customer and recognize the team</h2>
+<p>Close the report after the customer accepts it. Share what changed with the other press supervisors and note what the team contributed. If another bracket burr complaint arrives during the next 90 days, reopen this report or link the new one to it.</p>
+<h2 id="tracking-actions-in-excel">Tracking actions in Excel</h2>
+<p>Use real Excel dates, and give each action a single owner. With the action in A2, due date in E2, and completion date in F2, this formula flags overdue work:</p>
+<pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,IF(F2&lt;&gt;&quot;&quot;,&quot;Done&quot;,IF(E2=&quot;&quot;,&quot;Set due date&quot;,IF(TODAY()&gt;E2,&quot;OVERDUE&quot;,&quot;Open&quot;))))</code></pre>
+<p>Send the workbook after D3 rather than waiting for the full investigation. Date each revision so the customer knows which file is current.</p>
+<h2 id="checklist-before-sending-the-final-8d">Checklist before sending the final 8D</h2>
+<ul><li>The problem statement includes the part, lot, requirement, measured defect, and quantity.</li><li>Containment covers every location, and signed sort records support the counts.</li><li>Occurrence and escape causes are separate and supported by evidence.</li><li>Each permanent action maps to a cause and has an implementation lot.</li><li>Post-implementation data meet the effectiveness criteria agreed in advance.</li><li>PFMEA, control plan, and maintenance documents list their new revisions.</li><li>Similar parts and processes were checked.</li></ul>
+<p>For a second pass on your own report or a supplier&#x27;s, SQE Tools has a <a href="https://sqe-tools.github.io/8d-report-excel-template.html">free 8D review checklist</a>, along with a free supplier PPM calculator at sqe-tools.github.io. The <a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">SQE Tools Excel toolkit on Gumroad</a> includes a complete 8D workbook and three related templates for SCAR tracking, PPAP, and supplier audits.</p>
+
+<div class="download">
+<h2>Related tool and guide</h2>
+<p><a href="../8d-report-excel-template.html">Open the 8D report guide and free review checklist</a>.</p>
+</div>
+<aside class="cta" id="toolkit-cta">
+<h2>Need ready-made supplier quality workbooks?</h2>
+<p>The full toolkit includes an 8D report, SCAR tracker, PPAP Level 3 checklist, and supplier audit scorecard. Four Excel workbooks, no macros, plus a 3-page Quick-Start PDF.</p>
+<div class="actions"><a class="button" href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Get the Excel toolkit — $39</a></div>
+</aside>
+<h2 id="related">More articles</h2>
+<ul><li><a href="ppap-level-3-checklist-review.html">PPAP Level 3 Checklist: How to Review All 18 Elements Before Sending</a></li><li><a href="supplier-ppm-and-sigma-level.html">Supplier PPM and Sigma Level: How to Calculate and Read the Numbers</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="../">PPM Calculator</a></li><li><a href="../8d-report-excel-template.html">8D Report Guide</a></li><li><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="../scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="../downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="../downloads/8d-review-checklist.csv" download>Free 8D review checklist (CSV)</a></li>
+<li><a href="../downloads/8d-review-checklist.md" download>Free 8D review checklist (Markdown)</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Free checklist licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not affiliated with AIAG, ISO, or IATF.</span></div>
+</div>
+</footer>
+</body>
+</html>
