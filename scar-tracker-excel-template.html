@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAR Tracker Excel Template Guide — Aging, Escalation &amp; Closure | SQE Tools</title>
+<meta name="description" content="How to run a supplier corrective action (SCAR) tracker in Excel: columns, aging formulas, escalation rules, and effectiveness checks before closure.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/scar-tracker-excel-template.html">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="SCAR Tracker Excel Template Guide — Aging, Escalation &amp; Closure | SQE Tools">
+<meta property="og:description" content="How to run a supplier corrective action (SCAR) tracker in Excel: columns, aging formulas, escalation rules, and effectiveness checks before closure.">
+<meta property="og:url" content="https://sqe-tools.github.io/scar-tracker-excel-template.html">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SCAR Tracker Excel Template Guide — Aging, Escalation &amp; Closure | SQE Tools">
+<meta name="twitter:description" content="How to run a supplier corrective action (SCAR) tracker in Excel: columns, aging formulas, escalation rules, and effectiveness checks before closure.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Run a SCAR Tracker in Excel","description":"How to run a supplier corrective action (SCAR) tracker in Excel: columns, aging formulas, escalation rules, and effectiveness checks before closure.","mainEntityOfPage":{"@type":"WebPage","@id":"https://sqe-tools.github.io/scar-tracker-excel-template.html"},"url":"https://sqe-tools.github.io/scar-tracker-excel-template.html","image":"https://sqe-tools.github.io/assets/scar-tracker.webp","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","author":{"@type":"Organization","name":"SQE Tools","url":"https://sqe-tools.github.io/"},"publisher":{"@type":"Organization","name":"SQE Tools","url":"https://sqe-tools.github.io/"}},{"@type":"HowTo","name":"How to Run a SCAR Tracker in Excel","description":"How to run a supplier corrective action (SCAR) tracker in Excel: columns, aging formulas, escalation rules, and effectiveness checks before closure.","step":[{"@type":"HowToStep","position":1,"name":"Issue the SCAR","text":"Define the failure mode and issue one SCAR per supplier site and failure mode.","url":"https://sqe-tools.github.io/scar-tracker-excel-template.html#issue"},{"@type":"HowToStep","position":2,"name":"Record the SCAR","text":"Record the supplier, part, defect, owner, status, and due dates.","url":"https://sqe-tools.github.io/scar-tracker-excel-template.html#columns"},{"@type":"HowToStep","position":3,"name":"Track aging","text":"Calculate days open and flag missed milestones.","url":"https://sqe-tools.github.io/scar-tracker-excel-template.html#aging"},{"@type":"HowToStep","position":4,"name":"Escalate missed actions","text":"Escalate unconfirmed containment, overdue responses, and repeat defects.","url":"https://sqe-tools.github.io/scar-tracker-excel-template.html#escalation"},{"@type":"HowToStep","position":5,"name":"Verify effectiveness","text":"Check product made after the permanent fix and save evidence before closing.","url":"https://sqe-tools.github.io/scar-tracker-excel-template.html#verify"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SQE Tools","item":"https://sqe-tools.github.io/"},{"@type":"ListItem","position":2,"name":"How to Run a SCAR Tracker in Excel","item":"https://sqe-tools.github.io/scar-tracker-excel-template.html"}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="./">PPM Calculator</a><a href="8d-report-excel-template.html">8D Report Guide</a><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="scar-tracker-excel-template.html" aria-current="page">SCAR Tracker</a><a href="./#toolkit">Excel Toolkit</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="article-head"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./">SQE Tools</a></li><li aria-current="page">How to Run a SCAR Tracker in Excel</li></ol></nav>
+<h1>How to Run a SCAR Tracker in Excel</h1>
+<p class="lead">Set up a supplier corrective action log that shows aging and missed deadlines, and keep each SCAR open until the fix has been verified.</p>
+<p class="meta">SQE Tools · <time datetime="2026-12-31">December 31, 2026</time></p>
+</div></div>
+<div class="wrap article-layout">
+<aside class="toc"><strong>On this page</strong><nav aria-label="Table of contents"><ul><li><a href="#issue">When to issue a SCAR</a></li><li><a href="#columns">Tracker columns</a></li><li><a href="#aging">Aging formulas</a></li><li><a href="#weekly">Weekly review</a></li><li><a href="#escalation">Escalation</a></li><li><a href="#verify">Effectiveness verification</a></li><li><a href="#metrics">Monthly metrics</a></li></ul></nav></aside>
+<article class="prose">
+
+<p>A supplier corrective action request (SCAR) stays open long enough to pass through several people: the receiving inspector, the supplier quality engineer, the supplier's quality team, and sometimes the buyer. The tracker should show, for every open SCAR, who owes the next action and when it is due. If you have to open five emails to answer that question, the tracker is missing a column.</p>
+
+<h2 id="issue">Decide what gets a SCAR</h2>
+<p>Write down the criteria and apply them consistently. Typical triggers are safety or regulatory defects, line disruptions, repeat defects, and costly incidents. Minor first-time issues can go into a notification log without becoming full SCARs. The <a href="./#thresholds">supplier PPM calculator</a> shows one set of screening thresholds.</p>
+<p>Issue one SCAR per failure mode and supplier site. If the same burr appears on three deliveries from the same tool, add those deliveries to the existing SCAR or link the new one as a repeat. If two unrelated defects arrive in one shipment, open two records so each root cause can be closed on its own evidence.</p>
+
+<h2 id="columns">Columns to include</h2>
+<p>Keep one row per SCAR and store the supplier's detailed report in a separate file. Use dropdown lists for supplier names, defect categories, severity, and status.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Column / Field / Notes"><table><thead><tr><th scope="col">Column</th><th scope="col">Field</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>A</td><td>SCAR number</td><td>Unique, never reused. Example: SCAR-2026-041.</td></tr><tr><td>B</td><td>Date issued</td><td>The date the supplier received the request.</td></tr><tr><td>C</td><td>Supplier and site</td><td>Use one spelling per site so counts by supplier work.</td></tr><tr><td>D</td><td>Part number and lot</td><td>Include the revision and affected quantity.</td></tr><tr><td>E</td><td>Defect category and description</td><td>A short category for Pareto analysis, plus a measurable description.</td></tr><tr><td>F</td><td>Severity</td><td>Critical, major, or minor, using written definitions.</td></tr><tr><td>G</td><td>Owner</td><td>Your employee responsible for follow-up, not only the supplier contact.</td></tr><tr><td>H</td><td>Status</td><td>Open, containment confirmed, response under review, pending verification, or closed.</td></tr><tr><td>I</td><td>Next milestone due</td><td>Containment, root cause, implementation, or verification due date.</td></tr><tr><td>J</td><td>Closure date</td><td>Blank until the SCAR is closed.</td></tr><tr><td>K</td><td>Linked or repeat SCAR</td><td>Previous SCAR number if the failure mode has occurred before.</td></tr><tr><td>L</td><td>Evidence and COPQ</td><td>File reference for verification evidence and the cost of the incident.</td></tr></tbody></table></div>
+<p>A single next-milestone date is easy to maintain, but it relies on the owner updating it. A stricter layout keeps separate due and actual dates for containment, root cause, and final verification. Use that layout if you report on-time supplier response each month, because overwriting one date loses the history of earlier missed milestones.</p>
+
+<h2 id="aging">Calculate aging and overdue status</h2>
+<p>Age and overdue status answer different questions. Age is how long the issue has existed. Overdue means a specific commitment was missed. A SCAR opened 10 days ago can be overdue because containment was never confirmed; a SCAR opened 40 days ago may still be waiting for an agreed verification period.</p>
+<p>For days open, assuming data start on row 2:</p>
+<pre>=IF(A2="","",IF(J2&lt;&gt;"",J2,TODAY())-B2)</pre>
+<p>This freezes the age on the closure date. For the milestone flag:</p>
+<pre>=IF(A2="","",IF(J2&lt;&gt;"","Closed",IF(I2="","Set due date",IF(I2&lt;TODAY(),"Overdue",IF(I2-TODAY()&lt;=3,"Due soon","On track")))))</pre>
+<p>Put open SCARs into aging buckets for the weekly review:</p>
+<pre>=IF(OR(A2="",J2&lt;&gt;""),"",IF(TODAY()-B2&lt;=7,"0–7 days",IF(TODAY()-B2&lt;=14,"8–14 days",IF(TODAY()-B2&lt;=30,"15–30 days",IF(TODAY()-B2&lt;=60,"31–60 days","Over 60 days")))))</pre>
+<p>If you agree to extend a due date, keep the original date in another column and record who approved the change. Otherwise every late SCAR can be made to look on time by editing the date.</p>
+<p><code>TODAY()</code> recalculates when the workbook opens or recalculates. If you send a monthly report to management, paste the values into a dated snapshot.</p>
+
+<h2 id="weekly">Run a short weekly review</h2>
+<ol>
+<li><strong>Unconfirmed containment first.</strong> Check every SCAR whose containment was due and has not been confirmed, regardless of its overall age.</li>
+<li><strong>Overdue milestones.</strong> Ask the owner what is blocking each one and agree on the next contact.</li>
+<li><strong>Pending verification.</strong> Check whether enough production has arrived to complete the effectiveness check.</li>
+<li><strong>Repeat issues.</strong> Group open and recently closed SCARs by supplier and defect category.</li>
+</ol>
+<p>Record the outcome in a comment or activity log with the date. Avoid turning the main row into a long diary; keep the current status readable.</p>
+
+<h2 id="escalation">Escalation rules</h2>
+<p>Escalation works better when the supplier knows the rules before the first missed date. The following is an example you can adapt to your supplier quality procedure.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Trigger / Suggested escalation"><table><thead><tr><th scope="col">Trigger</th><th scope="col">Suggested escalation</th></tr></thead><tbody><tr><td>Containment not confirmed within 24 hours</td><td>Contact the supplier's quality manager the same day. Protect your own stock with a hold, sort, or incoming inspection.</td></tr><tr><td>Any milestone 1–5 days overdue</td><td>Send a written reminder to the supplier contact and copy your buyer.</td></tr><tr><td>Any milestone more than 5 days overdue, or a second rejected response</td><td>Escalate to the supplier's plant or quality director. Consider certified shipments or increased inspection.</td></tr><tr><td>Repeat defect within 90 days of closure</td><td>Reopen or link the previous SCAR and require a new analysis. Review the supplier's process controls on site or remotely.</td></tr><tr><td>SCAR open more than 60 days, or several critical SCARs at one site</td><td>Place the supplier on a quality improvement plan. Consider a controlled shipping level or a hold on new business until performance recovers.</td></tr></tbody></table></div>
+<p>Do not wait for an aging threshold when the defect affects safety or the customer. Escalate those immediately. Record when escalation starts and what condition will end it, such as a defined number of clean shipments.</p>
+
+<h2 id="verify">Verify effectiveness before closing</h2>
+<p>Receiving the supplier's 8D is a response, not a closure. Move the SCAR to pending verification once the permanent actions are implemented. Define the verification plan at that point:</p>
+<ul>
+<li>The first lot or serial number made after the permanent fix.</li>
+<li>The quantity, number of lots, or time period to be checked.</li>
+<li>The characteristic and method used to check it.</li>
+<li>The acceptance criterion, usually zero recurrence of the same failure mode.</li>
+<li>The person who will review the data.</li>
+</ul>
+<p>For example, after a supplier adds an error-proofing sensor, check the next three deliveries, at least 1,500 parts in total, and confirm that the sensor challenge test is recorded on each shift. If the supplier ships only once a quarter, waiting for three deliveries may take too long; agree on an alternative such as an on-site process check plus data from the supplier's other shipments.</p>
+<p>Only count product made after the fix. Sorting old inventory proves that containment worked; it does not prove that the corrective action worked. If the defect returns during verification, return the SCAR to active investigation and document why the previous action failed.</p>
+<p>At closure, save the verification evidence, the verifier's name, and the closure date. Confirm that the supplier updated the PFMEA and control plan where needed. Use the <a href="8d-report-excel-template.html#download">free 8D review checklist</a> to review the underlying report.</p>
+
+<h2 id="metrics">Monthly metrics worth reporting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Metric / Calculation"><table><thead><tr><th scope="col">Metric</th><th scope="col">Calculation</th></tr></thead><tbody><tr><td>Open SCARs</td><td>Count of rows with a SCAR number and no closure date.</td></tr><tr><td>Overdue SCARs</td><td>Count of open rows whose next milestone date is before today.</td></tr><tr><td>Average days to close</td><td>Average of closure date minus issue date, for SCARs closed in the reporting period.</td></tr><tr><td>On-time containment</td><td>SCARs with containment confirmed by the original due date, divided by SCARs whose containment due date has passed.</td></tr><tr><td>Repeat rate</td><td>SCARs linked to a previous failure mode, divided by all SCARs issued in the period.</td></tr></tbody></table></div>
+<pre>=COUNTIFS(A2:A500,"&lt;&gt;",J2:J500,"")
+=COUNTIFS(A2:A500,"&lt;&gt;",J2:J500,"",I2:I500,"&gt;0",I2:I500,"&lt;"&amp;TODAY())</pre>
+<p>Read the average alongside the oldest open SCAR. An average can improve because several minor issues closed quickly while one serious issue remains unresolved. When comparing suppliers, account for delivery volume and look at <a href="./">supplier PPM</a> as well as SCAR counts.</p>
+
+<aside class="cta" id="toolkit-cta">
+<h2>Need a SCAR tracker with aging built in?</h2>
+<p>The SQE Tools SCAR workbook tracks multiple suppliers, flags overdue and soon-due actions, summarizes open issues on a dashboard, and includes a printable form to send to the supplier.</p>
+<p>The full toolkit includes an 8D report, SCAR tracker, PPAP Level 3 checklist, and supplier audit scorecard. Four Excel workbooks, no macros, plus a 3-page Quick-Start PDF.</p>
+<div class="actions"><a class="button" href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Get the Excel toolkit — $39</a></div>
+</aside>
+<figure style="margin-top:24px"><a href="assets/scar-tracker.webp"><img src="assets/scar-tracker.webp" alt="Preview of the SQE Tools multi-supplier SCAR tracker in Excel" width="1280" height="989" loading="lazy" decoding="async"></a><figcaption>SCAR tracker from the SQE Tools Excel toolkit.</figcaption></figure>
+
+<h2 id="related">Related tools and guides</h2>
+<ul><li><a href="index.html">PPM Calculator</a></li><li><a href="8d-report-excel-template.html">8D Report Guide</a></li><li><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="./">PPM Calculator</a></li><li><a href="8d-report-excel-template.html">8D Report Guide</a></li><li><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="downloads/8d-review-checklist.csv" download>Free 8D review checklist (CSV)</a></li>
+<li><a href="downloads/8d-review-checklist.md" download>Free 8D review checklist (Markdown)</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Free checklist licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not affiliated with AIAG, ISO, or IATF.</span></div>
+</div>
+</footer>
+</body>
+</html>

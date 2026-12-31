@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Supplier PPM Calculator — Sigma Level, COPQ &amp; SCAR Urgency | SQE Tools</title>
+<meta name="description" content="Calculate supplier PPM, defect rate, sigma level, and cost of poor quality from receiving data. See whether to notify the supplier, issue a SCAR, or open an 8D.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Supplier PPM Calculator — Sigma Level, COPQ &amp; SCAR Urgency | SQE Tools">
+<meta property="og:description" content="Calculate supplier PPM, defect rate, sigma level, and cost of poor quality from receiving data. See whether to notify the supplier, issue a SCAR, or open an 8D.">
+<meta property="og:url" content="https://sqe-tools.github.io/">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Supplier PPM Calculator — Sigma Level, COPQ &amp; SCAR Urgency | SQE Tools">
+<meta name="twitter:description" content="Calculate supplier PPM, defect rate, sigma level, and cost of poor quality from receiving data. See whether to notify the supplier, issue a SCAR, or open an 8D.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sqe-tools.github.io/#website","url":"https://sqe-tools.github.io/","name":"SQE Tools","publisher":{"@type":"Organization","name":"SQE Tools","url":"https://sqe-tools.github.io/"}},{"@type":"WebApplication","name":"Free Supplier PPM Calculator","url":"https://sqe-tools.github.io/","description":"Calculate supplier PPM, defect rate, sigma level, and cost of poor quality from receiving data. See whether to notify the supplier, issue a SCAR, or open an 8D.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SQE Tools","url":"https://sqe-tools.github.io/"}}]}</script>
+<script src="assets/calculator.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="./" aria-current="page">PPM Calculator</a><a href="8d-report-excel-template.html">8D Report Guide</a><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="scar-tracker-excel-template.html">SCAR Tracker</a><a href="./#toolkit">Excel Toolkit</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="hero">
+<div class="wrap">
+<p class="eyebrow">Free tool for supplier quality engineers</p>
+<h1>Free Supplier PPM Calculator</h1>
+<p class="lead">Enter the defective units and the quantity received. Get the supplier PPM, defect rate, approximate sigma level, estimated cost of poor quality, and a suggested corrective action.</p>
+
+<div class="calculator" id="calculator">
+<div class="calc-inputs">
+<form id="ppm-form" novalidate>
+<div class="calc-top"><h2>Delivery details</h2><button class="text-button" type="reset">Reset example</button></div>
+<div class="grid2">
+<div class="field"><label id="defects-label" for="defects">Defective units</label><input id="defects" name="defects" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="defects-hint" required><p class="hint" id="defects-hint">Count each nonconforming unit once.</p></div>
+<div class="field"><label for="units">Units received</label><input id="units" name="units" type="text" inputmode="decimal" autocomplete="off" value="12000" aria-describedby="units-hint" required><p class="hint" id="units-hint">Use received or inspected units, and stay consistent.</p></div>
+<div class="field"><label id="cost-label" for="cost">Cost per defective unit (USD)</label><input id="cost" name="cost" type="text" inputmode="decimal" autocomplete="off" value="45" aria-describedby="cost-hint" required><p class="hint" id="cost-hint">Scrap, replacement, or rework cost.</p></div>
+<div class="field"><label for="extra">Additional costs (USD)</label><input id="extra" name="extra" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="extra-hint"><p class="hint" id="extra-hint">Optional sorting, freight, or downtime costs.</p></div>
+</div>
+<div style="margin-top:16px">
+<div class="field"><label for="opportunities">Opportunities per unit</label><input id="opportunities" name="opportunities" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="opportunities-hint"><p class="hint" id="opportunities-hint">Leave at 1 for standard PPM. Change only to calculate DPMO.</p></div>
+</div>
+<fieldset>
+<legend>Escalation conditions</legend>
+<div class="checks">
+<label><input type="checkbox" id="safety" name="safety">Safety or regulatory impact</label>
+<label><input type="checkbox" id="lineDown" name="lineDown">Line down or line-down risk</label>
+<label><input type="checkbox" id="repeat" name="repeat">Same defect repeated within 90 days</label>
+</div>
+</fieldset>
+<p class="error" id="calc-error" role="alert"></p>
+<p class="hint" style="margin-top:18px">The starting values are an example. Results update as you type, and nothing you enter leaves your browser.</p>
+<noscript><p class="error">Enable JavaScript to use the calculator. The formulas are listed below.</p></noscript>
+</form>
+</div>
+
+<div class="calc-results">
+<div aria-live="polite" aria-atomic="false">
+<div class="calc-top"><h2>Results</h2><span class="meta">Calculated live</span></div>
+<div class="result-grid">
+<div class="metric primary"><span class="label">PPM</span><output id="out-ppm">—</output><p class="hint" id="out-ppm-note"></p></div>
+<div class="metric"><span class="label">Defect rate</span><output id="out-rate">—</output><p class="hint">Defect count ÷ units received</p></div>
+<div class="metric"><span class="label">Approximate sigma level</span><output id="out-sigma">—</output><p class="hint" id="out-sigma-note"></p></div>
+<div class="metric"><span class="label">Estimated COPQ</span><output id="out-copq">—</output><p class="hint" id="out-copq-note"></p></div>
+</div>
+<div class="secondary-results">
+<span>Yield: <strong id="out-yield">—</strong> <span id="out-yield-note"></span></span>
+<span>DPMO: <strong id="out-dpmo">—</strong></span>
+</div>
+<div class="urgency" id="urgency">
+<div class="kicker">Suggested supplier response</div>
+<h3 id="out-action">—</h3>
+<p id="out-action-text"></p>
+<p id="out-reasons" class="note"></p>
+<p id="out-warning"><strong></strong></p>
+<dl class="sla" id="out-sla"></dl>
+</div>
+</div>
+<div class="actions">
+<button type="button" id="copy-summary">Copy summary</button>
+<button type="button" id="print-summary">Print summary</button>
+<a href="#thresholds" style="font-size:.88rem">View response thresholds</a>
+<span id="copy-status" role="status"></span>
+</div>
+</div>
+</div>
+
+<details id="detailed-copq">
+<summary>Detailed incident cost breakdown</summary>
+<div class="details-body">
+<p class="hint">Add up scrap, rework, containment, premium freight, and line downtime for one incident. Blank cost fields count as zero. If you leave incidents per year blank, the annual figure equals one incident.</p>
+<form id="detail-form" novalidate>
+<div class="detail-grid">
+<div class="field"><label for="d-scrapQty">Scrap quantity</label><input id="d-scrapQty" name="d-scrapQty" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-unitCost">Unit cost (USD)</label><input id="d-unitCost" name="d-unitCost" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-reworkHours">Rework hours</label><input id="d-reworkHours" name="d-reworkHours" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-laborRate">Labor rate (USD/hour)</label><input id="d-laborRate" name="d-laborRate" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-sorting">Sorting / containment (USD)</label><input id="d-sorting" name="d-sorting" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-freight">Expedited freight (USD)</label><input id="d-freight" name="d-freight" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-lineMinutes">Line-down minutes</label><input id="d-lineMinutes" name="d-lineMinutes" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-lineRate">Line-down cost (USD/minute)</label><input id="d-lineRate" name="d-lineRate" type="text" inputmode="decimal" autocomplete="off" value=""></div><div class="field"><label for="d-incidents">Incidents per year (optional)</label><input id="d-incidents" name="d-incidents" type="text" inputmode="decimal" autocomplete="off" value=""></div>
+</div>
+<p class="error" id="detail-error" role="alert"></p>
+<div class="detail-results">
+<div>Total incident COPQ<strong id="detail-total">—</strong></div>
+<div>Annualized exposure<strong id="detail-annual">—</strong></div>
+</div>
+<ul id="detail-breakdown"></ul>
+<div class="actions">
+<button type="button" id="load-detail">Load example incident</button>
+<button type="button" id="use-detail">Use this total in the calculator</button>
+</div>
+<p class="hint">Transferring this total sets the main cost per defect to $0 and puts the entire incident cost under additional costs, so nothing is counted twice.</p>
+</form>
+</div>
+</details>
+</div>
+</div>
+
+<section id="thresholds">
+<div class="wrap">
+<h2>When to send an alert, a SCAR, or an 8D</h2>
+<p class="section-intro">The suggested response depends on severity, repeat history, and the estimated cost. The most serious applicable row wins. These are suggested internal screening rules, not requirements from ISO 9001 or IATF 16949; your customer-specific requirements and supplier quality procedure take priority.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Suggested response / Conditions / Suggested timing"><table><thead><tr><th scope="col">Suggested response</th><th scope="col">Conditions</th><th scope="col">Suggested timing</th></tr></thead><tbody><tr><td><strong>No action indicated</strong></td><td>Zero defects, zero COPQ, and none of the three conditions below selected.</td><td>Continue normal receiving inspection.</td></tr><tr><td><strong>Informal alert</strong></td><td>One or more defects, COPQ under $5,000, no safety or regulatory impact, no line-down risk, and no repeat within 90 days.</td><td>Acknowledgment in 2 business days; confirmation of correction in 5 business days.</td></tr><tr><td><strong>Standard SCAR</strong></td><td>A repeat of the same defect within 90 days, or COPQ of $5,000 or more, when no formal 8D condition applies.</td><td>Containment in 24 hours; root cause in 14 days; verification in 30 days.</td></tr><tr><td><strong>Formal 8D + containment</strong></td><td>Any safety or regulatory impact; any line stoppage or line-down risk; COPQ of $25,000 or more; or a repeat defect with COPQ of $5,000 or more.</td><td>Containment in 24 hours; root cause in 14 days; verification in 30 days.</td></tr></tbody></table></div>
+<p>PPM does not change the suggested supplier response. A small sample can produce a high PPM from one bad part, and a single safety defect still needs an 8D even when the lot PPM is low. Separately, any result <strong>over 2,500 PPM</strong> flags the lot for a hold or sort review before release to production.</p>
+<p class="note">Elapsed-time targets start when the supplier is notified. If verification cannot finish within 30 days, keep the record open and track it in your <a href="scar-tracker-excel-template.html">SCAR tracker</a>.</p>
+</div>
+</section>
+
+<section id="formulas">
+<div class="wrap">
+<h2>How the calculator works</h2>
+<p class="section-intro">Use the same counting basis every month. If January is based on incoming samples and February on assembly-line rejects, the trend will tell you very little about the supplier.</p>
+<div class="formulas">
+<div class="formula-card">
+<h3>PPM, defect rate, and yield</h3>
+<pre>PPM = defects ÷ units received × 1,000,000
+Defect rate = defects ÷ units received × 100%
+Yield = (units received − defects) ÷ units received × 100%</pre>
+<p>Three defective parts out of 12,000 is 250 PPM, or 0.025%. Three defects in a 200-piece receiving sample is 15,000 PPM. Report the quantity inspected along with the result.</p>
+</div>
+<div class="formula-card">
+<h3>DPMO and approximate sigma level</h3>
+<pre>DPMO = defects ÷ (units × opportunities) × 1,000,000
+Sigma = NORMSINV(1 − DPMO ÷ 1,000,000) + 1.5</pre>
+<p>Leave opportunities at 1 unless you are counting separate defect opportunities, such as several welds on one assembly. With more than one opportunity, the first output is defects per million units, and yield is not shown because the number of distinct bad units is unknown. Sigma is not defined for zero observed defects or when every opportunity is defective.</p>
+</div>
+<div class="formula-card">
+<h3>Cost of poor quality</h3>
+<pre>COPQ = defects × cost per defect + additional costs</pre>
+<p>Put recurring per-unit costs in cost per defect. Put one-time costs, such as a third-party sort or premium freight, in additional costs. Charge recovery and internal losses should not be counted twice. Add warranty or customer disruption costs separately if they apply.</p>
+</div>
+<div class="formula-card">
+<h3>What the sigma figure means</h3>
+<p>The 1.5σ shift is a Six Sigma reporting convention. It converts a long-term defect probability to an approximate sigma level: 3.4 DPMO corresponds to about 6 sigma. It is not a Cpk or Ppk value and does not replace a capability study.</p>
+<p style="margin-top:1rem">A shipment with zero defects found does not prove the process makes zero defects. If you inspected 300 pieces and found none, a rough upper estimate using the rule of three is 3 ÷ 300, or 10,000 PPM, at approximately 95% confidence.</p>
+</div>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="One-sided sigma reference"><table><caption>One-sided sigma reference</caption><thead><tr><th scope="col">Approximate sigma level (1.5σ shift)</th><th scope="col">DPMO</th></tr></thead><tbody><tr><td>3.0</td><td>66,807</td></tr><tr><td>4.0</td><td>6,210</td></tr><tr><td>4.5</td><td>1,350</td></tr><tr><td>5.0</td><td>233</td></tr><tr><td>5.5</td><td>32</td></tr><tr><td>6.0</td><td>3.4</td></tr></tbody></table></div>
+<h3>Calculate supplier PPM in Excel</h3>
+<p>If defective units are in B2 and units received in C2, use <code>=IF(C2&gt;0,B2/C2*1000000,"")</code>. For sigma level with one opportunity per defective unit, use <code>=IF(OR(B2&lt;=0,B2&gt;=C2),"",NORM.S.INV(1-B2/C2)+1.5)</code>. To combine several deliveries, divide the sum of all defects by the sum of all units. Do not average the PPM values of individual deliveries.</p>
+</div>
+</section>
+
+<section class="product" id="toolkit">
+<div class="wrap">
+<p class="eyebrow">SQE Tools Excel toolkit</p>
+<h2>Keep the follow-up in one supplier file</h2>
+<div class="product-layout">
+<div>
+<p class="lead">8D Report, SCAR Tracker, PPAP Checklist &amp; Supplier Audit Scorecard — Excel Toolkit</p>
+<p>Four formula-driven Excel workbooks with no macros, plus a 3-page Quick-Start PDF. They work in Excel, Google Sheets, and LibreOffice Calc.</p>
+<ul>
+<li><strong>8D report:</strong> D0 through D8, occurrence and escape causes, and effectiveness checks.</li>
+<li><strong>SCAR tracker:</strong> aging and overdue flags across suppliers, with a printable SCAR form.</li>
+<li><strong>PPAP checklist:</strong> all 18 elements, submission levels 1 through 5, and a PSW summary.</li>
+<li><strong>Supplier audit scorecard:</strong> weighted audit findings and follow-up actions.</li>
+</ul>
+<div class="price"><strong>$39</strong><span>One-time purchase on Gumroad</span></div>
+<div class="actions"><a class="button" href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Get the Excel toolkit — $39</a></div>
+</div>
+<figure><a href="assets/toolkit-cover.webp"><img src="assets/toolkit-cover.webp" alt="SQE Tools Supplier Quality Management Toolkit showing the four Excel workbooks" width="1280" height="720" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="gallery">
+<figure><a href="assets/8d-report.webp"><img src="assets/8d-report.webp" alt="Preview of the 8D corrective action report workbook" width="1280" height="989" loading="lazy" decoding="async"></a><figcaption>8D corrective action report</figcaption></figure>
+<figure><a href="assets/scar-tracker.webp"><img src="assets/scar-tracker.webp" alt="Preview of the multi-supplier SCAR tracking log" width="1280" height="989" loading="lazy" decoding="async"></a><figcaption>SCAR tracker</figcaption></figure>
+<figure><a href="assets/ppap-checklist.webp"><img src="assets/ppap-checklist.webp" alt="Preview of the 18-element PPAP Level 3 checklist" width="1280" height="989" loading="lazy" decoding="async"></a><figcaption>PPAP Level 3 checklist</figcaption></figure>
+<figure><a href="assets/audit-scorecard.webp"><img src="assets/audit-scorecard.webp" alt="Preview of the supplier quality audit dashboard" width="1280" height="989" loading="lazy" decoding="async"></a><figcaption>Supplier audit scorecard</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tinted">
+<div class="wrap">
+<h2>Supplier quality guides</h2>
+<p class="section-intro">Practical notes for the records you review every week.</p>
+<div class="cards">
+<div class="card"><h3><a href="8d-report-excel-template.html">Writing an 8D report in Excel</a></h3><p>What belongs in D0 through D8, the mistakes that get reports sent back, and a free 8D review checklist.</p></div>
+<div class="card"><h3><a href="ppap-level-3-checklist-excel.html">PPAP Level 3 checklist</a></h3><p>All 18 PPAP elements, what to check in each one, and how to track a submission in Excel.</p></div>
+<div class="card"><h3><a href="scar-tracker-excel-template.html">Running a SCAR tracker</a></h3><p>How to calculate aging, when to escalate, and what to verify before closing a corrective action.</p></div>
+</div>
+</div>
+</section>
+<pre id="print-content" aria-hidden="true"></pre>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="./">PPM Calculator</a></li><li><a href="8d-report-excel-template.html">8D Report Guide</a></li><li><a href="ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="downloads/8d-review-checklist.csv" download>Free 8D review checklist (CSV)</a></li>
+<li><a href="downloads/8d-review-checklist.md" download>Free 8D review checklist (Markdown)</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Free checklist licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not affiliated with AIAG, ISO, or IATF.</span></div>
+</div>
+</footer>
+</body>
+</html>
