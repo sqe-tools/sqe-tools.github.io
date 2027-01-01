@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFMEA and Control Plan Linkage: How to Keep Process Flow, PFMEA and Control Plan in Step | SQE Tools</title>
+<meta name="description" content="A practical guide to linking the process flow, PFMEA and control plan by step number: special characteristics, matching controls, Action Priority versus RPN, and the checks that catch gaps before a customer does.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sqe-tools.github.io/articles/pfmea-and-control-plan-linkage.html">
+<meta name="theme-color" content="#1b365d">
+<meta property="og:site_name" content="SQE Tools">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AQL Sampling Explained: How to Pick a Sample Size for Incoming Inspection | SQE Tools">
+<meta property="og:description" content="A practical guide to linking the process flow, PFMEA and control plan by step number: special characteristics, matching controls, Action Priority versus RPN, and the checks that catch gaps before a customer does.">
+<meta property="og:url" content="https://sqe-tools.github.io/articles/pfmea-and-control-plan-linkage.html">
+<meta property="og:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:author" content="SQE Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AQL Sampling Explained: How to Pick a Sample Size for Incoming Inspection | SQE Tools">
+<meta name="twitter:description" content="A practical guide to linking the process flow, PFMEA and control plan by step number: special characteristics, matching controls, Action Priority versus RPN, and the checks that catch gaps before a customer does.">
+<meta name="twitter:image" content="https://sqe-tools.github.io/assets/social-cover.jpg">
+<meta name="twitter:image:alt" content="SQE Tools Supplier Quality Management Toolkit for Excel">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PFMEA and Control Plan Linkage: How to Keep Process Flow, PFMEA and Control Plan in Step", "description": "A practical guide to linking the process flow, PFMEA and control plan by step number: special characteristics, matching controls, Action Priority versus RPN, and the checks that catch gaps before a customer does.", "datePublished": "2026-12-31", "author": {"@type": "Organization", "name": "SQE Tools"}, "publisher": {"@type": "Organization", "name": "SQE Tools", "url": "https://sqe-tools.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sqe-tools.github.io/articles/pfmea-and-control-plan-linkage.html"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">SQE Tools</a>
+<nav class="nav" aria-label="Main navigation"><a href="../">PPM Calculator</a><a href="../aql-sample-size-calculator.html">AQL Calculator</a></li><li><a href="../fmea-action-priority-calculator.html">FMEA Calculator</a><a href="../8d-report-excel-template.html">8D Report Guide</a><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a><a href="../scar-tracker-excel-template.html">SCAR Tracker</a><a href="./" aria-current="true">Articles</a><a href="../templates.html">Templates</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="article-head"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">SQE Tools</a></li><li><a href="./">Articles</a></li><li aria-current="page">PFMEA and Control Plan Linkage</li></ol></nav>
+<h1>PFMEA and Control Plan Linkage: How to Keep Process Flow, PFMEA and Control Plan in Step</h1>
+<p class="lead">How to connect the process flow, the PFMEA and the control plan by step number, carry special characteristics through all three, and check that the controls in the PFMEA are the controls on the control plan.</p>
+<p class="meta">SQE Tools · <time datetime="2026-12-31">December 31, 2026</time> · 6 min read</p>
+</div></div>
+<div class="wrap article-layout">
+<aside class="toc"><strong>On this page</strong><nav aria-label="Table of contents"><ul><li><a href="#three-documents">Three documents, one process</a></li><li><a href="#step-numbers">Start with the process flow and step numbers</a></li><li><a href="#pfmea">Build the PFMEA from the flow</a></li><li><a href="#action-priority">Action Priority and RPN</a></li><li><a href="#control-plan">Carry it into the control plan</a></li><li><a href="#special">Special characteristics</a></li><li><a href="#checks">Linkage checks before you release</a></li><li><a href="#changes">Keeping them linked when things change</a></li><li><a href="#calculator">Free Action Priority calculator</a></li></ul></nav></aside>
+<article class="prose">
+<p>When a customer reviews a supplier's process documents, one of the first things they do is follow a single characteristic through them. If the process flow shows a hardening step, the PFMEA should analyse it, and the control plan should say how case depth is checked, how often, and what happens when the result is out of specification. When the three don't line up, the reviewer starts asking questions.</p>
+<p>The documents drift apart for ordinary reasons. They are written by different people at different times, a step gets added after a process change, or an action replaces an inspection but nobody updates the control plan. This article covers a simple way to keep them connected, using step numbers as the link.</p>
+
+<h2 id="three-documents">Three documents, one process</h2>
+<p>Each document answers a different question about the same process:</p>
+<ul>
+<li><strong>The process flow</strong> shows what happens, in order: each operation, move, inspection and storage step, with what goes in and what comes out.</li>
+<li><strong>The PFMEA</strong> asks what could go wrong at each step, what the effect would be, why it could happen, and what prevents or detects it.</li>
+<li><strong>The control plan</strong> says how each characteristic is controlled in production: the specification, the measurement method, the sample size and frequency, the control method and the reaction plan.</li>
+</ul>
+<p>They are written in that order for a reason. The flow defines the steps, the PFMEA analyses them, and the control plan puts the controls into daily use.</p>
+
+<h2 id="step-numbers">Start with the process flow and step numbers</h2>
+<p>Walk the process on the floor with the people who run it. A flow written from memory tends to miss rework loops, outside processes, or parts waiting overnight between operations.</p>
+<p>Give every step a number, and use the same number for that step in all three documents. Numbering in tens (10, 20, 30) leaves room to add a step later without renumbering everything.</p>
+<p>On the flow, record the product characteristics that come out of each step and the process characteristics that affect them. Mark special characteristics here, so they are carried forward rather than discovered later.</p>
+
+<h2 id="pfmea">Build the PFMEA from the flow</h2>
+<p>Work through the flow step by step. For each step, write the function and the requirement, then the ways the requirement could fail. For each failure mode, write the effect, the cause, and the prevention and detection controls that exist today.</p>
+<p>The 2019 AIAG &amp; VDA FMEA handbook describes this as a seven-step approach, from planning through structure, function and failure analysis to risk analysis, optimization and documentation. You don't need special software to follow it. What matters is that every step on the flow is covered and each PFMEA row traces back to its step number.</p>
+<p>Rate Severity from the worst credible effect, Occurrence from the prevention controls in place, and Detection from how well the detection controls find the cause or the failure. Agree the ratings as a team.</p>
+
+<h2 id="action-priority">Action Priority and RPN</h2>
+<p>For years, teams ranked PFMEA rows by the RPN, which is Severity x Occurrence x Detection. The trouble is that the three ratings count equally, so very different risks can get the same number. A serious effect with a rare cause can end up below a minor cosmetic issue that happens often.</p>
+<p>The AIAG-VDA handbook introduced Action Priority to deal with this. A fixed grid assigns High, Medium or Low to each combination of S, O and D, weighted towards Severity first, then Occurrence, then Detection. High means the team needs to act or document why the current controls are adequate. Medium means the team should act. Low means the team could act.</p>
+<p>For example, a case depth below specification on a safety-related shaft rated Severity 9, Occurrence 4 and Detection 6 has an RPN of 216 and a High Action Priority. A minor cosmetic mark rated Severity 3, Occurrence 8 and Detection 9 also has an RPN of 216, but its Action Priority is Medium.</p>
+<p>Some customers still ask for RPN, so it can be useful to show both. If you do, don't use an RPN threshold such as 100 to decide what gets action.</p>
+
+<h2 id="control-plan">Carry it into the control plan</h2>
+<p>The control plan is where the analysis turns into routine checks. For each step, list the characteristics to control, using the same step number as the flow and the PFMEA. For each characteristic, record:</p>
+<ul>
+<li>the specification or tolerance;</li>
+<li>the evaluation or measurement technique, including the gauge;</li>
+<li>the sample size and frequency;</li>
+<li>the control method, such as a check sheet, a control chart or an error-proofing device;</li>
+<li>the reaction plan, meaning what to do and who to call when the check fails.</li>
+</ul>
+<p>The controls on the control plan should be the controls the PFMEA relies on. If the PFMEA rates Detection on an hourly micrometer check, the control plan should show that hourly check, not a check once per shift.</p>
+<p>Reaction plans are often the weakest part. "Inform supervisor" doesn't say what happens to the parts made since the last good check. A useful one says what to stop, what to sort, and who decides.</p>
+
+<h2 id="special">Special characteristics</h2>
+<p>Special characteristics are the product or process characteristics that matter most for safety, regulations, fit or function. Customers use their own symbols and names for them, so use the symbols your customer uses.</p>
+<p>A special characteristic should appear in all three documents: marked on the process flow, analysed in the PFMEA with a Severity that reflects its importance, and controlled on the control plan with the same symbol, a defined control method and a reaction plan.</p>
+
+<h2 id="checks">Linkage checks before you release</h2>
+<p>Before you release the documents, or send them to a customer, run through these checks:</p>
+<ol>
+<li>Every step number on the process flow appears in the PFMEA, unless there is a clear reason it doesn't need analysis.</li>
+<li>Every step number on the process flow appears on the control plan, or the reason it has no controls is understood.</li>
+<li>Every PFMEA and control plan row uses a step number that exists on the flow.</li>
+<li>Every special characteristic on the flow appears in the PFMEA and on the control plan, with the same symbol.</li>
+<li>The prevention and detection controls in the PFMEA match the control methods on the control plan.</li>
+<li>High Action Priority rows have an action, or a written reason why no action is needed.</li>
+<li>All three documents show the same revision level and date.</li>
+</ol>
+<p>These checks are quick when the documents share step numbers, because you can filter by step and compare.</p>
+
+<h2 id="changes">Keeping them linked when things change</h2>
+<p>When an action in the PFMEA changes a control, update the revised ratings and the control plan together. When a process change adds or removes a step, update the flow first, then the PFMEA, then the control plan. When a complaint or an internal escape shows a failure that wasn't analysed, add it to the PFMEA and check whether the control plan needs a new control.</p>
+<p>Record the revision on all three documents each time.</p>
+
+<h2 id="calculator">Free Action Priority calculator</h2>
+<p>To find the Action Priority for a row, use the free <a href="../fmea-action-priority-calculator.html">FMEA Action Priority calculator</a>. Pick Severity, Occurrence and Detection, and it returns the Action Priority (High, Medium or Low) and the RPN, with a short explanation of the result.</p>
+<div class="download">
+<h2>PFMEA + Control Plan Pack</h2>
+<p>The PFMEA + Control Plan Pack links the process flow, PFMEA and control plan by step number, calculates Action Priority and RPN for every PFMEA row, and shows top risks, open actions and missing links on a dashboard. Excel workbook with no macros, plus a quick-start guide.</p>
+<!-- TODO-GUMROAD-pfmea: replace the href below with the Gumroad URL once the pack is listed -->
+<div class="actions"><a class="button" href="https://sqe-tools.github.io/templates.html#pfmea-control-plan-pack">See the PFMEA + Control Plan Pack</a></div>
+</div>
+<p class="fineprint">SQE Tools is not affiliated with, endorsed by or connected to AIAG, VDA or any vehicle manufacturer. This article does not reproduce the text or rating tables of the AIAG &amp; VDA FMEA Handbook or the AIAG Control Plan manual. If your customer has its own requirements, follow your customer's handbook.</p>
+
+<h2 id="related">More articles</h2>
+<ul><li><a href="aql-sampling-explained.html">AQL Sampling Explained: How to Pick a Sample Size for Incoming Inspection</a></li><li><a href="ppap-level-3-checklist-review.html">PPAP Level 3 Checklist: How to Review All 18 Elements Before Sending</a></li><li><a href="iso-9001-2026-transition-checklist.html">ISO 9001:2026 Transition Checklist: What Changed and How to Plan</a></li></ul>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-inner">
+<div><h2>SQE Tools</h2><p>Practical calculators, guides, and Excel workbooks for supplier quality engineers. This site does not use analytics or tracking cookies.</p></div>
+<div><h2>Tools and guides</h2><ul><li><a href="../">PPM Calculator</a></li><li><a href="../aql-sample-size-calculator.html">AQL Calculator</a></li><li><a href="../fmea-action-priority-calculator.html">FMEA Calculator</a></li><li><a href="../8d-report-excel-template.html">8D Report Guide</a></li><li><a href="../ppap-level-3-checklist-excel.html">PPAP Level 3</a></li><li><a href="../scar-tracker-excel-template.html">SCAR Tracker</a></li></ul></div>
+<div><h2>Downloads</h2><ul>
+<li><a href="../downloads/8d-review-checklist.xlsx" download>Free 8D review checklist (Excel)</a></li>
+<li><a href="../downloads/8d-review-checklist.csv" download>Free 8D review checklist (CSV)</a></li>
+<li><a href="../downloads/8d-review-checklist.md" download>Free 8D review checklist (Markdown)</a></li>
+<li><a href="../templates.html">Templates and prices</a></li>
+<li><a href="https://sqetools.gumroad.com/l/supplier-quality-toolkit">Supplier Quality Excel Toolkit</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 SQE Tools</span><span>Free checklist licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not affiliated with AIAG, ISO, or IATF.</span></div>
+</div>
+</footer>
+</body>
+</html>
